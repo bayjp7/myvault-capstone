@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyVault — Wishlist &amp; Review</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="layout">
+        <!-- Left Sidebar -->
+        <aside class="sidebar" aria-label="Navigasi Utama">
+            <div class="sidebar-brand">
+                <div class="brand-logo">M</div>
+                <span class="brand-name">MyVault</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item" data-view="Overview">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                        <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                        <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                        <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                    </svg>
+                    <span>Overview</span>
+                </button>
+                <button class="nav-item active" data-view="ALL">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+                        <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+                        <path d="M9 12h6M9 16h6"></path>
+                    </svg>
+                    <span>All Entries</span>
+                </button>
+                <button class="nav-item" data-view="Movie">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                        <path d="M7 4v16M17 4v16M2 12h20"></path>
+                    </svg>
+                    <span>Movies</span>
+                </button>
+                <button class="nav-item" data-view="Game">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <rect x="2" y="6" width="20" height="12" rx="4"></rect>
+                        <path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"></path>
+                    </svg>
+                    <span>Games</span>
+                </button>
+                <button class="nav-item" data-view="Cafe">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+                        <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+                        <path d="M6 2v3M10 2v3M14 2v3"></path>
+                    </svg>
+                    <span>Cafes</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <header class="page-header">
+                <div>
+                    <p id="page-breadcrumb" class="breadcrumb">Personal Vault</p>
+                    <h1 id="page-title" class="page-title">All Entries</h1>
+                </div>
+                <div class="header-actions">
+                    <input
+                        id="search-input"
+                        type="search"
+                        class="search-box"
+                        placeholder="Search entries..."
+                        aria-label="Cari item"
+                    >
+                    <button id="btn-open-create" class="btn btn-primary">+ New Entry</button>
+                </div>
+            </header>
+
+            <!-- Summary KPIs (terlihat di Overview) -->
+            <section id="overview-stats" class="stats-row hidden" aria-label="Ringkasan Statistik">
+                <button type="button" class="kpi-card kpi-interactive" data-kpi-action="ALL">
+                    <span class="kpi-label">Total Entries</span>
+                    <strong id="stat-total" class="kpi-value">0</strong>
+                </button>
+                <button type="button" class="kpi-card kpi-interactive" data-kpi-action="wishlist">
+                    <span class="kpi-label">Wishlist</span>
+                    <strong id="stat-wishlist" class="kpi-value">0</strong>
+                </button>
+                <button type="button" class="kpi-card kpi-interactive" data-kpi-action="done">
+                    <span class="kpi-label">Completed</span>
+                    <strong id="stat-done" class="kpi-value">0</strong>
+                </button>
+                <button type="button" class="kpi-card kpi-interactive" data-kpi-action="rating">
+                    <span class="kpi-label">Average Rating</span>
+                    <strong id="stat-rating" class="kpi-value">0.0 ★</strong>
+                </button>
+            </section>
+
+            <!-- Status Filter Pills -->
+            <div class="filter-bar">
+                <div class="pill-group" role="tablist" aria-label="Filter Status">
+                    <button class="pill-btn active" data-status="ALL" role="tab">All</button>
+                    <button class="pill-btn" data-status="wishlist" role="tab">Wishlist</button>
+                    <button class="pill-btn" data-status="done" role="tab">Done</button>
+                </div>
+                <span id="table-count" class="table-count">0 items</span>
+            </div>
+
+            <!-- Clean Table Surface -->
+            <section class="table-card" aria-label="Daftar Wishlist dan Review">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th><button type="button" class="sort-btn" data-sort="title">Entry <span class="sort-ind"></span></button></th>
+                                <th><button type="button" class="sort-btn" data-sort="category">Category <span class="sort-ind"></span></button></th>
+                                <th>Platform / Location</th>
+                                <th><button type="button" class="sort-btn" data-sort="date">Added <span class="sort-ind">↓</span></button></th>
+                                <th><button type="button" class="sort-btn" data-sort="rating">Rating <span class="sort-ind"></span></button></th>
+                                <th><button type="button" class="sort-btn" data-sort="status">Status <span class="sort-ind"></span></button></th>
+                                <th class="col-actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="entries-tbody"></tbody>
+                    </table>
+                </div>
+
+                <div id="empty-state" class="empty-state hidden">
+                    <p id="empty-message">Belum ada data pada daftar ini.</p>
+                    <button id="btn-empty-create" class="btn btn-secondary">+ Tambah Item Pertama</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Detail / Review Preview -->
+    <div id="detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="detail-header-left">
+                    <div id="detail-cover-wrap" class="detail-cover-wrap hidden" title="Klik untuk perbesar gambar">
+                        <img id="detail-cover" class="detail-cover" src="" alt="Cover">
+                    </div>
+                    <div>
+                        <span id="detail-category-badge" class="cat-badge">Movie</span>
+                        <h2 id="detail-title" class="detail-heading">Judul</h2>
+                    </div>
+                </div>
+                <button id="btn-close-detail" class="icon-btn" aria-label="Tutup">&times;</button>
+            </div>
+            <div class="detail-body">
+                <div class="detail-meta-row">
+                    <div>
+                        <span class="meta-label">Platform / Lokasi</span>
+                        <p id="detail-highlight" class="meta-value">-</p>
+                    </div>
+                    <div>
+                        <span class="meta-label">Status</span>
+                        <p id="detail-status-wrap" class="meta-value">-</p>
+                    </div>
+                    <div>
+                        <span class="meta-label">Rating (klik untuk ubah)</span>
+                        <div id="detail-rating" class="detail-star-row"></div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <span class="meta-label">Review / Catatan</span>
+                    <p id="detail-review" class="detail-review-text">-</p>
+                </div>
+
+                <div class="detail-section">
+                    <span class="meta-label">Tags</span>
+                    <div id="detail-tags" class="tag-list"></div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" id="btn-detail-delete" class="btn btn-danger-outline">Delete</button>
+                <button type="button" id="btn-detail-edit" class="btn btn-primary">Edit / Update Review</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Form Create / Update -->
+    <div id="entry-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="modal-title">New Entry</h2>
+                <button id="btn-close-modal" class="icon-btn" aria-label="Tutup modal">&times;</button>
+            </div>
+
+            <form id="entry-form" novalidate>
+                <input type="hidden" id="entry-id">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="entry-category">Category <span class="required">*</span></label>
+                        <select id="entry-category" class="control-input" required>
+                            <option value="Movie">Movie</option>
+                            <option value="Game">Game</option>
+                            <option value="Cafe">Cafe</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="entry-status">Status</label>
+                        <select id="entry-status" class="control-input">
+                            <option value="wishlist">Wishlist</option>
+                            <option value="done">Done / Reviewed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group autocomplete-wrap">
+                    <label for="entry-title">Title / Name <span class="required">*</span></label>
+                    <input id="entry-title" type="text" class="control-input" placeholder="e.g. Dune: Part Two" maxlength="120" autocomplete="off" required>
+                    <div id="title-suggestions" class="suggestions-dropdown hidden" role="listbox" aria-label="Rekomendasi judul dan cover"></div>
+                    <p id="lookup-hint" class="field-hint">Ketik judul Movie, Game, atau nama Cafe—gambar akan dicari otomatis.</p>
+                </div>
+
+                <input id="entry-image-url" type="hidden" value="">
+                <div id="cover-preview-banner" class="cover-preview-banner hidden">
+                    <img id="entry-image-preview" class="cover-preview-img" src="" alt="Preview cover">
+                    <div class="cover-preview-meta">
+                        <span class="cover-preview-title">Cover otomatis terpasang</span>
+                        <span class="cover-preview-sub">Akan tampil di daftar &amp; halaman detail</span>
+                    </div>
+                    <button type="button" id="btn-clear-image" class="btn-link">Hapus</button>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label id="label-highlight" for="entry-highlight">Platform Streaming</label>
+                        <input id="entry-highlight" type="text" class="control-input" placeholder="e.g. Netflix / Bioskop" maxlength="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label id="label-tags" for="entry-tags">Genre / Tags</label>
+                        <input id="entry-tags" type="text" class="control-input" placeholder="e.g. Sci-Fi, Thriller">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Rating (Optional for Wishlist)</label>
+                    <div class="star-picker" id="star-picker">
+                        <button type="button" class="star-btn" data-value="1" aria-label="1 bintang">★</button>
+                        <button type="button" class="star-btn" data-value="2" aria-label="2 bintang">★</button>
+                        <button type="button" class="star-btn" data-value="3" aria-label="3 bintang">★</button>
+                        <button type="button" class="star-btn" data-value="4" aria-label="4 bintang">★</button>
+                        <button type="button" class="star-btn" data-value="5" aria-label="5 bintang">★</button>
+                        <button type="button" id="btn-clear-rating" class="btn-link">Reset</button>
+                    </div>
+                    <input type="hidden" id="entry-rating" value="">
+                </div>
+
+                <div class="form-group">
+                    <label for="entry-review">Personal Review / Notes</label>
+                    <textarea id="entry-review" class="control-input" rows="3" placeholder="Write your thoughts or why it's on your wishlist..." maxlength="1000"></textarea>
+                </div>
+
+                <p id="form-error" class="form-error hidden"></p>
+
+                <div class="modal-actions">
+                    <button type="button" id="btn-cancel-modal" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" id="btn-submit-form" class="btn btn-primary">Save Entry</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Hapus -->
+    <div id="delete-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="delete-title">
+        <div class="modal-card modal-sm">
+            <h2 id="delete-title" class="delete-heading">Delete Entry?</h2>
+            <p id="delete-desc" class="delete-desc">Data yang dihapus tidak dapat dikembalikan.</p>
+            <div class="modal-actions">
+                <button type="button" id="btn-cancel-delete" class="btn btn-secondary">Cancel</button>
+                <button type="button" id="btn-confirm-delete" class="btn btn-danger">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox Preview Gambar Penuh -->
+    <div id="image-lightbox" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Preview Gambar">
+        <div class="lightbox-card">
+            <button id="btn-close-lightbox" class="lightbox-close" aria-label="Tutup preview">&times;</button>
+            <img id="lightbox-img" class="lightbox-img" src="" alt="Preview">
+            <p id="lightbox-caption" class="lightbox-caption"></p>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

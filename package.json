@@ -1,0 +1,20 @@
+{
+  "name": "myvault-wishlist-review",
+  "version": "1.0.0",
+  "description": "MyVault - Multi-Category Personal Wishlist & Review Hub (Express.js, MongoDB, Vanilla JS)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/seed.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.4"
+  }
+}
